@@ -1,0 +1,21 @@
+# Ignore temporary files
+*.tmp
+*.log
+*.cache
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore database connection files with sensitive info (if any)
+# config/database.php
+
+# Ignore user uploaded files
+uploads/
+temp/
