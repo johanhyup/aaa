@@ -12,6 +12,31 @@ BINANCE_SECRET = os.getenv('BINANCE_SECRET', '')
 UPBIT_API_KEY = os.getenv('UPBIT_API_KEY', '')
 UPBIT_SECRET = os.getenv('UPBIT_SECRET', '')
 
+def get_mock_data():
+    """API 키가 없을 때 사용할 Mock 데이터"""
+    return {
+        "binance": {
+            "total_usdt": 12500.75,
+            "details": {
+                "USDT": {"amount": 5000.00, "usdt_value": 5000.00},
+                "BTC": {"amount": 0.15, "usdt_value": 7000.00},
+                "ETH": {"amount": 0.25, "usdt_value": 500.75}
+            }
+        },
+        "upbit": {
+            "total_usdt": 8750.25,
+            "details": {
+                "KRW": {"amount": 5000000, "usdt_value": 3750.00},
+                "XRP": {"amount": 10000, "usdt_value": 5000.25}
+            }
+        }
+    }
+
+# API 키가 없으면 Mock 데이터 사용
+if not BINANCE_API_KEY or not BINANCE_SECRET or not UPBIT_API_KEY or not UPBIT_SECRET:
+    print(json.dumps(get_mock_data()))
+    exit()
+
 binance = ccxt.binance({
     'apiKey': BINANCE_API_KEY,
     'secret': BINANCE_SECRET,

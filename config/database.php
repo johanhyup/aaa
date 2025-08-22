@@ -8,19 +8,18 @@ define('DB_USER', 'root');
 define('DB_PASS', 'Whgksguq1!');
 define('DB_CHARSET', 'utf8mb4');
 
-// PDO options
-$options = [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    PDO::ATTR_EMULATE_PREPARES => false,
-    PDO::ATTR_STRINGIFY_FETCHES => false,
-];
-
 class Database {
     private static $instance = null;
     private $pdo;
 
     private function __construct() {
+        $options = [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+            PDO::ATTR_STRINGIFY_FETCHES => false,
+        ];
+        
         $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
         try {
             $this->pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
